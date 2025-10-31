@@ -2,7 +2,7 @@ import Foundation
 
 // MARK: - ViewModel
 class LocationViewModel {
-    private(set) var locations: [Location] = []
+     var locations: [Location] = []
     
     // MARK: - Simulated Location Fetch
     func fetchCurrentLocation(completion: @escaping (Location?) -> Void) {

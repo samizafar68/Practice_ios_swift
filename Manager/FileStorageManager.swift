@@ -7,8 +7,11 @@ class FileStorageManager {
     
     private let fileName = "SavedLocations.json"
     
+    // MARK: - File URL
     private var fileURL: URL {
-        FileManager.default.currentDirectoryURL.appendingPathComponent(fileName)
+        let currentPath = FileManager.default.currentDirectoryPath
+        let url = URL(fileURLWithPath: currentPath).appendingPathComponent(fileName)
+        return url
     }
     
     // MARK: - Save Data

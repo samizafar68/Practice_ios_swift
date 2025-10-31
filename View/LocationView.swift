@@ -10,12 +10,12 @@ struct LocationView {
             print("""
             Location Tracker CLI
             --------------------------------------------------
-           | get         → Simulate fetching current location |
-           | show        → Show all saved locations           |
-           | save        → Save locations to file             |
-           | load        → Load locations from file           |
-           | delete      → Delete saved file                  |
-           | exit        → Quit program                       |
+            | get         → Simulate fetching current location |
+            | show        → Show all saved locations           |
+            | save        → Save locations to file             |
+            | load        → Load locations from file           |
+            | delete      → Delete saved file                  |
+            | exit        → Quit program                       |
             --------------------------------------------------
             """)
         }
@@ -32,12 +32,12 @@ struct LocationView {
                     viewModel.fetchCurrentLocation { location in
                         if let loc = location {
                             viewModel.locations.append(loc)
-                            print(" New Location:")
+                            print("New Location:")
                             print("  Latitude: \(loc.latitude)")
                             print("  Longitude: \(loc.longitude)")
                             print("  Name: \(loc.name ?? "Unknown")")
                         } else {
-                            print(" Could not get location.")
+                            print("Could not get location.")
                         }
                         semaphore.signal()
                     }
@@ -47,7 +47,7 @@ struct LocationView {
                     if viewModel.locations.isEmpty {
                         print("No locations saved in memory.")
                     } else {
-                        print(" Saved Locations in Memory:")
+                        print("Saved Locations in Memory:")
                         for (index, loc) in viewModel.locations.enumerated() {
                             print("\(index + 1). \(loc.name ?? "Unnamed") → (\(loc.latitude), \(loc.longitude))")
                         }
@@ -63,11 +63,11 @@ struct LocationView {
                     viewModel.deleteSavedFile()
                     
                 case "exit":
-                    print(" Exiting program. Goodbye!")
+                    print("Exiting program. Goodbye!")
                     return
                     
                 default:
-                    print(" Unknown command. Try again.")
+                    print("Unknown command. Try again.")
                 }
             }
         }
